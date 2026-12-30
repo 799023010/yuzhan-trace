@@ -50,7 +50,7 @@
 
 ## 快速开始
 
-1. 前往 [Releases](https://github.com/799023010/yuzhan-trace/releases/latest) 下载 `语栈Trace-Windows-v1.2.zip`。
+1. 前往 [Releases](https://github.com/799023010/yuzhan-trace/releases/latest) 下载 `YuzhanTrace-Windows-v1.2.zip`。
 2. 解压后双击 `语栈Trace.exe`（无需安装，绿色运行）。
 3. 跟随首次连接向导完成 3 步：定位微信文件夹 → 自动识别并解密 → 加载好友与聊天记录。
 
