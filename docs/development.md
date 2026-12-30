@@ -9,7 +9,7 @@
 - 数据库读取由 `DatabaseService` 承载，支持两种模式：
   - 备份模式：使用 sqflite 只读连接解密后的 SQLite（session/message/contact）。
   - 实时模式：通过 `wechat_wcdb_native.dart` 调用 Windows DLL 直接读取加密 WCDB。
-- 解密：默认使用 Go FFI（`DecryptServiceGo` -> `GoDecryptFFI`），另有 Dart 备份实现；图片解密在 `ImageDecryptService`。
+- 解密：默认使用 Go FFI（`GoDecryptFFI`），另有 Dart 备份实现；图片解密在 `ImageDecryptService`。
 - 配置：`ConfigService` 持久化解密密钥、数据库路径、实时/备份模式、图片密钥、调试开关等。
 
 ### 业务服务
