@@ -7,6 +7,7 @@ import 'package:path/path.dart' as p;
 import '../../core/export_manifest.dart';
 import '../../core/message_locator.dart';
 import '../../core/readonly_verifier.dart';
+import '../../core/size_bytes.dart';
 import '../state.dart';
 import '../models.dart';
 
@@ -93,7 +94,7 @@ class ExportJobService {
         'content': it.text,
         'create_time': sec,
         'kind': it.kind,
-        'size_bytes': _parseSizeBytes(it.size),
+        'size_bytes': yzParseSizeBytes(it.size),
         'saved': saved.containsKey(it.id) || it.saved,
         'tags': tags,
         'item': it,
@@ -404,21 +405,6 @@ int _parseTimeSec(String raw) {
     return dt.millisecondsSinceEpoch ~/ 1000;
   }
   return int.tryParse(raw.trim()) ?? 0;
-}
-
-int _parseSizeBytes(String raw) {
-  final m = RegExp(r'([\d.]+)\s*(B|KB|MB|GB)?', caseSensitive: false)
-      .firstMatch(raw.trim());
-  if (m == null) return 0;
-  final v = double.tryParse(m.group(1) ?? '') ?? 0;
-  final unit = (m.group(2) ?? 'B').toUpperCase();
-  final factor = switch (unit) {
-    'KB' => 1024,
-    'MB' => 1024 * 1024,
-    'GB' => 1024 * 1024 * 1024,
-    _ => 1,
-  };
-  return (v * factor).round();
 }
 
 int _int(dynamic v) =>
