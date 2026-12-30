@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/export_manifest.dart';
+import '../../core/size_bytes.dart';
 import '../models.dart';
 import '../state.dart';
 import '../theme.dart';
@@ -463,7 +464,7 @@ class _YzExportPageState extends State<YzExportPage> {
       final sec = _parseTimeSec(it.time);
       if (fromSec != null && sec < fromSec) continue;
       if (toSec != null && sec > toSec) continue;
-      assetBytes += _parseSizeBytes(it.size);
+      assetBytes += yzParseSizeBytes(it.size);
     }
     final raw = msgCount * 320 +
         (_withOriginals
@@ -488,20 +489,6 @@ class _YzExportPageState extends State<YzExportPage> {
     return DateTime(int.parse(m.group(1)!), int.parse(m.group(2)!),
             int.parse(m.group(3)!))
         .millisecondsSinceEpoch ~/ 1000;
-  }
-
-  static int _parseSizeBytes(String raw) {
-    final m = RegExp(r'([\d.]+)\s*(B|KB|MB|GB)?', caseSensitive: false)
-        .firstMatch(raw.trim());
-    if (m == null) return 0;
-    final v = double.tryParse(m.group(1) ?? '') ?? 0;
-    final factor = switch ((m.group(2) ?? 'B').toUpperCase()) {
-      'KB' => 1024,
-      'MB' => 1024 * 1024,
-      'GB' => 1024 * 1024 * 1024,
-      _ => 1,
-    };
-    return (v * factor).round();
   }
 
   Widget _outlineChip(
