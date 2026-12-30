@@ -1062,9 +1062,6 @@ class AppState extends ChangeNotifier {
     if (!databaseService.isConnected || usernames.isEmpty) return;
 
     try {
-      // 过滤掉不需要查询的系统账号（可选，视需求而定）
-      // final targets = usernames.where((u) => !u.startsWith('gh_')).toList();
-
       // 从数据库获取最新头像URL
       final latestAvatars = await databaseService.getAvatarUrls(usernames);
 

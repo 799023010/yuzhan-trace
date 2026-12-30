@@ -1180,11 +1180,6 @@ class Message {
 
   /// 获取显示内容 - 直接返回解析后的内容
   String get displayContent {
-    // 强制修复包含XML的长消息
-    // if (_parsedContent.contains('<') && _parsedContent.length > 50) {
-    //   return '[不支持的消息类型]';
-    // }
-
     return _parsedContent;
   }
 

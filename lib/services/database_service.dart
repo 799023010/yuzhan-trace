@@ -4413,16 +4413,6 @@ class DatabaseService {
           'DatabaseService',
           '成功加载联系人信息，已更新${sessions.where((s) => s.displayName != null && s.displayName!.isNotEmpty).length}个会话的显示名称',
         );
-        // 打印没有成功更新显示名称的会话
-        // final sessionsWithoutDisplayName = sessions
-        //     .where((s) => s.displayName == null || s.displayName!.isEmpty)
-        //     .toList();
-        // if (sessionsWithoutDisplayName.isNotEmpty) {
-        //   await logger.warning('DatabaseService', '以下会话未能更新显示名称:');
-        //   for (final session in sessionsWithoutDisplayName) {
-        //     await logger.warning('DatabaseService', '  - ${session.username}');
-        //   }
-        // }
       } finally {
         await contactDb.close();
       }

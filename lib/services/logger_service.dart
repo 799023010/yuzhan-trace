@@ -157,10 +157,6 @@ class LoggerService {
         // 如果没有日志文件（例如在Isolate中），静默忽略
       }
 
-      // 同时输出到控制台（仅错误和严重错误）
-      if (level == LogLevel.error || level == LogLevel.fatal) {
-        // print(logMessage.toString()); // 可选：输出到控制台
-      }
     } catch (e) {
       // 静默失败，避免在Isolate中出现问题
     }
