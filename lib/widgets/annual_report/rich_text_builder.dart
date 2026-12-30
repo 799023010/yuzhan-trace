@@ -183,6 +183,3 @@ class _HighlightMatch {
     required this.style,
   });
 }
-
-/// 预设的排版方案 - 将数据融入文案的通用模板
-class TypographyTemplates {}
