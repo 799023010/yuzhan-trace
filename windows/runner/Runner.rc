@@ -96,7 +96,7 @@ BEGIN
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "语栈·Trace" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 语栈·Trace. All rights reserved." "\0"
-            VALUE "OriginalFilename", "echotrace.exe" "\0"
+            VALUE "OriginalFilename", "语栈Trace.exe" "\0"
             VALUE "ProductName", "echotrace" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
