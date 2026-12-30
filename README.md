@@ -44,6 +44,12 @@ flutter build windows --release
 - `windows/runner/`：Windows 原生入口与资源元数据（`Runner.rc` 的 `CompanyName`/`ProductName` 必须保持稳定）。
 - `test/`：单元测试。
 
+## 鸣谢
+
+本项目由开源项目 [EchoTrace](https://github.com/ycccccccy/echotrace)（MIT 许可）二次开发而来，感谢原作者及社区贡献。
+
+同时感谢为微信数据读取与解析提供参考的开源项目：[chatlog](https://github.com/sjzar/chatlog)、[WxDatDecrypt](https://github.com/recarto404/WxDatDecrypt)。
+
 ## 许可
 
-MIT。
+MIT（沿用上游 EchoTrace 的 MIT 许可）。
