@@ -56,5 +56,6 @@ go_decrypt/go.sum
 go_decrypt/*.h
 /wcdb/
 
-# Windows generated Flutter ephemeral artifacts
+# Windows / Linux generated Flutter ephemeral artifacts
 /windows/flutter/ephemeral/
+/linux/flutter/
