@@ -54,7 +54,7 @@ class CliExportRunner {
     }
 
     // 进入 CLI 模式的显式提示，便于在无日志时确认程序已启动
-    _log('EchoTrace CLI 模式已启动，正在初始化...');
+    _log('语栈·Trace 命令行模式已启动，正在初始化...');
 
     try {
       _setupSignalHandlers();
@@ -63,7 +63,7 @@ class CliExportRunner {
       await logger.initialize();
       final config = ConfigService();
       await config.saveDatabaseMode('backup');
-      _log('EchoTrace 导出开始...');
+      _log('语栈·Trace 导出开始...');
       _log(
         '解析结果 -> 目录: ${options.exportDir}, 格式: ${options.format}, 全部时间: ${options.useAllTime}, '
         '开始: ${options.start}, 结束: ${options.end}',
@@ -279,9 +279,9 @@ class CliExportRunner {
   }
 
   void _printUsage() {
-    stdout.writeln('EchoTrace 命令行导出 (仅 Windows)');
-    stdout.writeln('用法: echotrace.exe -e <导出目录> [--format json|html|excel] [--start YYYY-MM-DD] [--end YYYY-MM-DD] [--all]');
-    stdout.writeln('示例: echotrace.exe -e C:\\\\Exports --format html --all');
+    stdout.writeln('语栈·Trace 命令行导出 (仅 Windows)');
+    stdout.writeln('用法: 语栈Trace.exe -e <导出目录> [--format json|html|excel] [--start YYYY-MM-DD] [--end YYYY-MM-DD] [--all]');
+    stdout.writeln('示例: 语栈Trace.exe -e C:\\\\Exports --format html --all');
   }
 
   static String _sanitizeFileName(String input) {

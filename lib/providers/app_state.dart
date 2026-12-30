@@ -830,8 +830,8 @@ class AppState extends ChangeNotifier {
         '$documentsPath${Platform.pathSeparator}EchoTrace',
       );
       if (!await echoTraceDir.exists()) {
-        await logger.error('AppState', 'EchoTrace目录不存在: ${echoTraceDir.path}');
-        throw Exception('EchoTrace目录不存在，请先解密数据库');
+        await logger.error('AppState', '本机资料目录不存在: ${echoTraceDir.path}');
+        throw Exception('本机资料目录不存在，请先完成微信连接');
       }
 
       var accountDirs = await echoTraceDir.list().where((entity) {

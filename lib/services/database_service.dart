@@ -4497,7 +4497,7 @@ class DatabaseService {
           if (attempt == 0) {
             await logger.warning(
               'DatabaseService',
-              'EchoTrace目录不存在: ${echoTraceDir.path}',
+              '本机资料目录不存在: ${echoTraceDir.path}',
             );
           }
           if (attempt < retryCount - 1) {
