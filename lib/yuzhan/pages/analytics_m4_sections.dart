@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/analytics_insights.dart';
 import '../../core/message_locator.dart';
+import '../../core/size_bytes.dart';
 import '../models.dart';
 import '../state.dart';
 import '../theme.dart';
@@ -77,7 +78,7 @@ class _YzAnalyticsInsightsSectionState
         return {
           'name': it.name,
           'locator_key': key,
-          'size_bytes': _sizeBytes(it.size),
+          'size_bytes': yzParseSizeBytes(it.size),
         };
       }).toList();
       final todos = c.todos.map((t) {
@@ -218,18 +219,4 @@ class _YzAnalyticsInsightsSectionState
           children: children,
         ),
       );
-}
-
-int _sizeBytes(String raw) {
-  final m = RegExp(r'([\d.]+)\s*(B|KB|MB|GB)?', caseSensitive: false)
-      .firstMatch(raw.trim());
-  if (m == null) return 0;
-  final v = double.tryParse(m.group(1) ?? '') ?? 0;
-  final factor = switch ((m.group(2) ?? 'B').toUpperCase()) {
-    'KB' => 1024,
-    'MB' => 1024 * 1024,
-    'GB' => 1024 * 1024 * 1024,
-    _ => 1,
-  };
-  return (v * factor).round();
 }
