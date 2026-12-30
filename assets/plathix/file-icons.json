@@ -1,0 +1,427 @@
+{
+  "version": "1.0.0",
+  "viewBox": "0 0 56 64",
+  "count": 84,
+  "icons": {
+    "7z": {
+      "category": "archives",
+      "label": "7Z",
+      "symbol": "file-7z"
+    },
+    "bz2": {
+      "category": "archives",
+      "label": "BZ2",
+      "symbol": "file-bz2"
+    },
+    "gz": {
+      "category": "archives",
+      "label": "GZ",
+      "symbol": "file-gz"
+    },
+    "rar": {
+      "category": "archives",
+      "label": "RAR",
+      "symbol": "file-rar"
+    },
+    "tar": {
+      "category": "archives",
+      "label": "TAR",
+      "symbol": "file-tar"
+    },
+    "zip": {
+      "category": "archives",
+      "label": "ZIP",
+      "symbol": "file-zip"
+    },
+    "aac": {
+      "category": "audio",
+      "label": "AAC",
+      "symbol": "file-aac"
+    },
+    "flac": {
+      "category": "audio",
+      "label": "FLAC",
+      "symbol": "file-flac"
+    },
+    "m4a": {
+      "category": "audio",
+      "label": "M4A",
+      "symbol": "file-m4a"
+    },
+    "mid": {
+      "category": "audio",
+      "label": "MID",
+      "symbol": "file-mid"
+    },
+    "mp3": {
+      "category": "audio",
+      "label": "MP3",
+      "symbol": "file-mp3"
+    },
+    "ogg": {
+      "category": "audio",
+      "label": "OGG",
+      "symbol": "file-ogg"
+    },
+    "wav": {
+      "category": "audio",
+      "label": "WAV",
+      "symbol": "file-wav"
+    },
+    "wma": {
+      "category": "audio",
+      "label": "WMA",
+      "symbol": "file-wma"
+    },
+    "css": {
+      "category": "code",
+      "label": "CSS",
+      "symbol": "file-css"
+    },
+    "html": {
+      "category": "code",
+      "label": "HTML",
+      "symbol": "file-html"
+    },
+    "js": {
+      "category": "code",
+      "label": "JS",
+      "symbol": "file-js"
+    },
+    "json": {
+      "category": "code",
+      "label": "JSON",
+      "symbol": "file-json"
+    },
+    "php": {
+      "category": "code",
+      "label": "PHP",
+      "symbol": "file-php"
+    },
+    "py": {
+      "category": "code",
+      "label": "PY",
+      "symbol": "file-py"
+    },
+    "ts": {
+      "category": "code",
+      "label": "TS",
+      "symbol": "file-ts"
+    },
+    "xml": {
+      "category": "code",
+      "label": "XML",
+      "symbol": "file-xml"
+    },
+    "yml": {
+      "category": "code",
+      "label": "YML",
+      "symbol": "file-yml"
+    },
+    "ai": {
+      "category": "design",
+      "label": "AI",
+      "symbol": "file-ai"
+    },
+    "cdr": {
+      "category": "design",
+      "label": "CDR",
+      "symbol": "file-cdr"
+    },
+    "eps": {
+      "category": "design",
+      "label": "EPS",
+      "symbol": "file-eps"
+    },
+    "fig": {
+      "category": "design",
+      "label": "FIG",
+      "symbol": "file-fig"
+    },
+    "indd": {
+      "category": "design",
+      "label": "INDD",
+      "symbol": "file-indd"
+    },
+    "psd": {
+      "category": "design",
+      "label": "PSD",
+      "symbol": "file-psd"
+    },
+    "sketch": {
+      "category": "design",
+      "label": "SKETCH",
+      "symbol": "file-sketch"
+    },
+    "xd": {
+      "category": "design",
+      "label": "XD",
+      "symbol": "file-xd"
+    },
+    "djvu": {
+      "category": "docs",
+      "label": "DJVU",
+      "symbol": "file-djvu"
+    },
+    "doc": {
+      "category": "docs",
+      "label": "DOC",
+      "symbol": "file-doc"
+    },
+    "docx": {
+      "category": "docs",
+      "label": "DOCX",
+      "symbol": "file-docx"
+    },
+    "epub": {
+      "category": "docs",
+      "label": "EPUB",
+      "symbol": "file-epub"
+    },
+    "log": {
+      "category": "docs",
+      "label": "LOG",
+      "symbol": "file-log"
+    },
+    "md": {
+      "category": "docs",
+      "label": "MD",
+      "symbol": "file-md"
+    },
+    "odf": {
+      "category": "docs",
+      "label": "ODF",
+      "symbol": "file-odf"
+    },
+    "odt": {
+      "category": "docs",
+      "label": "ODT",
+      "symbol": "file-odt"
+    },
+    "ott": {
+      "category": "docs",
+      "label": "OTT",
+      "symbol": "file-ott"
+    },
+    "pages": {
+      "category": "docs",
+      "label": "PAGES",
+      "symbol": "file-pages"
+    },
+    "pdf": {
+      "category": "docs",
+      "label": "PDF",
+      "symbol": "file-pdf"
+    },
+    "rtf": {
+      "category": "docs",
+      "label": "RTF",
+      "symbol": "file-rtf"
+    },
+    "tex": {
+      "category": "docs",
+      "label": "TEX",
+      "symbol": "file-tex"
+    },
+    "txt": {
+      "category": "docs",
+      "label": "TXT",
+      "symbol": "file-txt"
+    },
+    "otf": {
+      "category": "fonts",
+      "label": "OTF",
+      "symbol": "file-otf"
+    },
+    "ttf": {
+      "category": "fonts",
+      "label": "TTF",
+      "symbol": "file-ttf"
+    },
+    "woff": {
+      "category": "fonts",
+      "label": "WOFF",
+      "symbol": "file-woff"
+    },
+    "woff2": {
+      "category": "fonts",
+      "label": "WOFF2",
+      "symbol": "file-woff2"
+    },
+    "avif": {
+      "category": "images",
+      "label": "AVIF",
+      "symbol": "file-avif"
+    },
+    "bmp": {
+      "category": "images",
+      "label": "BMP",
+      "symbol": "file-bmp"
+    },
+    "gif": {
+      "category": "images",
+      "label": "GIF",
+      "symbol": "file-gif"
+    },
+    "heic": {
+      "category": "images",
+      "label": "HEIC",
+      "symbol": "file-heic"
+    },
+    "ico": {
+      "category": "images",
+      "label": "ICO",
+      "symbol": "file-ico"
+    },
+    "jpeg": {
+      "category": "images",
+      "label": "JPEG",
+      "symbol": "file-jpeg"
+    },
+    "jpg": {
+      "category": "images",
+      "label": "JPG",
+      "symbol": "file-jpg"
+    },
+    "odg": {
+      "category": "images",
+      "label": "ODG",
+      "symbol": "file-odg"
+    },
+    "png": {
+      "category": "images",
+      "label": "PNG",
+      "symbol": "file-png"
+    },
+    "raw": {
+      "category": "images",
+      "label": "RAW",
+      "symbol": "file-raw"
+    },
+    "svg": {
+      "category": "images",
+      "label": "SVG",
+      "symbol": "file-svg"
+    },
+    "tiff": {
+      "category": "images",
+      "label": "TIFF",
+      "symbol": "file-tiff"
+    },
+    "webp": {
+      "category": "images",
+      "label": "WEBP",
+      "symbol": "file-webp"
+    },
+    "key": {
+      "category": "presentations",
+      "label": "KEY",
+      "symbol": "file-key"
+    },
+    "odp": {
+      "category": "presentations",
+      "label": "ODP",
+      "symbol": "file-odp"
+    },
+    "otp": {
+      "category": "presentations",
+      "label": "OTP",
+      "symbol": "file-otp"
+    },
+    "ppt": {
+      "category": "presentations",
+      "label": "PPT",
+      "symbol": "file-ppt"
+    },
+    "pptx": {
+      "category": "presentations",
+      "label": "PPTX",
+      "symbol": "file-pptx"
+    },
+    "csv": {
+      "category": "tables",
+      "label": "CSV",
+      "symbol": "file-csv"
+    },
+    "numbers": {
+      "category": "tables",
+      "label": "NUMBERS",
+      "symbol": "file-numbers"
+    },
+    "odb": {
+      "category": "tables",
+      "label": "ODB",
+      "symbol": "file-odb"
+    },
+    "ods": {
+      "category": "tables",
+      "label": "ODS",
+      "symbol": "file-ods"
+    },
+    "ots": {
+      "category": "tables",
+      "label": "OTS",
+      "symbol": "file-ots"
+    },
+    "sql": {
+      "category": "tables",
+      "label": "SQL",
+      "symbol": "file-sql"
+    },
+    "tsv": {
+      "category": "tables",
+      "label": "TSV",
+      "symbol": "file-tsv"
+    },
+    "xls": {
+      "category": "tables",
+      "label": "XLS",
+      "symbol": "file-xls"
+    },
+    "xlsx": {
+      "category": "tables",
+      "label": "XLSX",
+      "symbol": "file-xlsx"
+    },
+    "avi": {
+      "category": "video",
+      "label": "AVI",
+      "symbol": "file-avi"
+    },
+    "flv": {
+      "category": "video",
+      "label": "FLV",
+      "symbol": "file-flv"
+    },
+    "mkv": {
+      "category": "video",
+      "label": "MKV",
+      "symbol": "file-mkv"
+    },
+    "mov": {
+      "category": "video",
+      "label": "MOV",
+      "symbol": "file-mov"
+    },
+    "mp4": {
+      "category": "video",
+      "label": "MP4",
+      "symbol": "file-mp4"
+    },
+    "mpeg": {
+      "category": "video",
+      "label": "MPEG",
+      "symbol": "file-mpeg"
+    },
+    "webm": {
+      "category": "video",
+      "label": "WEBM",
+      "symbol": "file-webm"
+    },
+    "wmv": {
+      "category": "video",
+      "label": "WMV",
+      "symbol": "file-wmv"
+    }
+  }
+}
