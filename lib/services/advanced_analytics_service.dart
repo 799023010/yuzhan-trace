@@ -1,3 +1,4 @@
+import '../models/chat_session.dart';
 import '../models/message.dart';
 import '../models/advanced_analytics_data.dart';
 import 'database_service.dart';
@@ -105,6 +106,31 @@ class AdvancedAnalyticsService {
     return _excludedUsernames.contains(username.toLowerCase());
   }
 
+  /// 过滤出有效单聊会话：排除群聊、系统账号、自定义排除项、filehelper 与本人账号。
+  List<ChatSession> _filteredPrivateSessions(
+    List<ChatSession> sessions,
+    String? normalizedMyWxid,
+  ) {
+    return sessions
+        .where(
+          (s) =>
+              !s.isGroup &&
+              !_isSystemAccount(s.username) &&
+              !_isCustomExcluded(s.username),
+        )
+        .where((s) {
+          final username = s.username.toLowerCase();
+          if (username == 'filehelper') return false;
+          if (normalizedMyWxid != null &&
+              normalizedMyWxid.isNotEmpty &&
+              username == normalizedMyWxid) {
+            return false;
+          }
+          return true;
+        })
+        .toList();
+  }
+
   /// 分析作息规律（24小时×7天热力图）
   Future<ActivityHeatmap> analyzeActivityPattern() async {
     // 使用SQL直接统计，避免加载所有消息到内存
@@ -131,24 +157,8 @@ class AdvancedAnalyticsService {
     final sessions = await _databaseService.getSessions();
     final myWxid = _databaseService.currentAccountWxid;
     final normalizedMyWxid = myWxid?.toLowerCase();
-    final privateSessions = sessions
-        .where(
-          (s) =>
-              !s.isGroup &&
-              !_isSystemAccount(s.username) &&
-              !_isCustomExcluded(s.username),
-        )
-        .where((s) {
-          final username = s.username.toLowerCase();
-          if (username == 'filehelper') return false;
-          if (normalizedMyWxid != null &&
-              normalizedMyWxid.isNotEmpty &&
-              username == normalizedMyWxid) {
-            return false;
-          }
-          return true;
-        })
-        .toList();
+    final privateSessions =
+        _filteredPrivateSessions(sessions, normalizedMyWxid);
 
     int totalLength = 0;
     int messageCount = 0;
@@ -361,24 +371,8 @@ class AdvancedAnalyticsService {
     final sessions = await _databaseService.getSessions();
     final myWxid = _databaseService.currentAccountWxid;
     final normalizedMyWxid = myWxid?.toLowerCase();
-    final privateSessions = sessions
-        .where(
-          (s) =>
-              !s.isGroup &&
-              !_isSystemAccount(s.username) &&
-              !_isCustomExcluded(s.username),
-        )
-        .where((s) {
-          final username = s.username.toLowerCase();
-          if (username == 'filehelper') return false;
-          if (normalizedMyWxid != null &&
-              normalizedMyWxid.isNotEmpty &&
-              username == normalizedMyWxid) {
-            return false;
-          }
-          return true;
-        })
-        .toList();
+    final privateSessions =
+        _filteredPrivateSessions(sessions, normalizedMyWxid);
 
     int totalHaha = 0;
     int longestHaha = 0;
@@ -427,24 +421,8 @@ class AdvancedAnalyticsService {
     final sessions = await _databaseService.getSessions();
     final myWxid = _databaseService.currentAccountWxid;
     final normalizedMyWxid = myWxid?.toLowerCase();
-    final privateSessions = sessions
-        .where(
-          (s) =>
-              !s.isGroup &&
-              !_isSystemAccount(s.username) &&
-              !_isCustomExcluded(s.username),
-        )
-        .where((s) {
-          final username = s.username.toLowerCase();
-          if (username == 'filehelper') return false;
-          if (normalizedMyWxid != null &&
-              normalizedMyWxid.isNotEmpty &&
-              username == normalizedMyWxid) {
-            return false;
-          }
-          return true;
-        })
-        .toList();
+    final privateSessions =
+        _filteredPrivateSessions(sessions, normalizedMyWxid);
 
     final midnightStats = <String, Map<String, dynamic>>{};
     final displayNames = await _databaseService.getDisplayNames(
@@ -581,24 +559,8 @@ class AdvancedAnalyticsService {
     final sessions = await _databaseService.getSessions();
     final myWxid = _databaseService.currentAccountWxid;
     final normalizedMyWxid = myWxid?.toLowerCase();
-    final privateSessions = sessions
-        .where(
-          (s) =>
-              !s.isGroup &&
-              !_isSystemAccount(s.username) &&
-              !_isCustomExcluded(s.username),
-        )
-        .where((s) {
-          final username = s.username.toLowerCase();
-          if (username == 'filehelper') return false;
-          if (normalizedMyWxid != null &&
-              normalizedMyWxid.isNotEmpty &&
-              username == normalizedMyWxid) {
-            return false;
-          }
-          return true;
-        })
-        .toList();
+    final privateSessions =
+        _filteredPrivateSessions(sessions, normalizedMyWxid);
 
     final friendshipStats = <String, Map<String, dynamic>>{};
     final displayNames = await _databaseService.getDisplayNames(
@@ -655,24 +617,8 @@ class AdvancedAnalyticsService {
     final sessions = await _databaseService.getSessions();
     final myWxid = _databaseService.currentAccountWxid;
     final normalizedMyWxid = myWxid?.toLowerCase();
-    final privateSessions = sessions
-        .where(
-          (s) =>
-              !s.isGroup &&
-              !_isSystemAccount(s.username) &&
-              !_isCustomExcluded(s.username),
-        )
-        .where((s) {
-          final username = s.username.toLowerCase();
-          if (username == 'filehelper') return false;
-          if (normalizedMyWxid != null &&
-              normalizedMyWxid.isNotEmpty &&
-              username == normalizedMyWxid) {
-            return false;
-          }
-          return true;
-        })
-        .toList();
+    final privateSessions =
+        _filteredPrivateSessions(sessions, normalizedMyWxid);
 
     final confidentStats = <String, Map<String, dynamic>>{};
     final displayNames = await _databaseService.getDisplayNames(
@@ -737,24 +683,8 @@ class AdvancedAnalyticsService {
     final sessions = await _databaseService.getSessions();
     final myWxid = _databaseService.currentAccountWxid;
     final normalizedMyWxid = myWxid?.toLowerCase();
-    final privateSessions = sessions
-        .where(
-          (s) =>
-              !s.isGroup &&
-              !_isSystemAccount(s.username) &&
-              !_isCustomExcluded(s.username),
-        )
-        .where((s) {
-          final username = s.username.toLowerCase();
-          if (username == 'filehelper') return false;
-          if (normalizedMyWxid != null &&
-              normalizedMyWxid.isNotEmpty &&
-              username == normalizedMyWxid) {
-            return false;
-          }
-          return true;
-        })
-        .toList();
+    final privateSessions =
+        _filteredPrivateSessions(sessions, normalizedMyWxid);
 
     final listenerStats = <String, Map<String, dynamic>>{};
     final displayNames = await _databaseService.getDisplayNames(
@@ -818,24 +748,8 @@ class AdvancedAnalyticsService {
     final sessions = await _databaseService.getSessions();
     final myWxid = _databaseService.currentAccountWxid;
     final normalizedMyWxid = myWxid?.toLowerCase();
-    final privateSessions = sessions
-        .where(
-          (s) =>
-              !s.isGroup &&
-              !_isSystemAccount(s.username) &&
-              !_isCustomExcluded(s.username),
-        )
-        .where((s) {
-          final username = s.username.toLowerCase();
-          if (username == 'filehelper') return false;
-          if (normalizedMyWxid != null &&
-              normalizedMyWxid.isNotEmpty &&
-              username == normalizedMyWxid) {
-            return false;
-          }
-          return true;
-        })
-        .toList();
+    final privateSessions =
+        _filteredPrivateSessions(sessions, normalizedMyWxid);
 
     final displayNames = await _databaseService.getDisplayNames(
       privateSessions.map((s) => s.username).toList(),
@@ -991,24 +905,8 @@ class AdvancedAnalyticsService {
     final sessions = await _databaseService.getSessions();
     final myWxid = _databaseService.currentAccountWxid;
     final normalizedMyWxid = myWxid?.toLowerCase();
-    final privateSessions = sessions
-        .where(
-          (s) =>
-              !s.isGroup &&
-              !_isSystemAccount(s.username) &&
-              !_isCustomExcluded(s.username),
-        )
-        .where((s) {
-          final username = s.username.toLowerCase();
-          if (username == 'filehelper') return false;
-          if (normalizedMyWxid != null &&
-              normalizedMyWxid.isNotEmpty &&
-              username == normalizedMyWxid) {
-            return false;
-          }
-          return true;
-        })
-        .toList();
+    final privateSessions =
+        _filteredPrivateSessions(sessions, normalizedMyWxid);
 
     final initiativeStats = <String, Map<String, dynamic>>{};
     final displayNames = await _databaseService.getDisplayNames(
@@ -1082,24 +980,8 @@ class AdvancedAnalyticsService {
     final sessions = await _databaseService.getSessions();
     final myWxid = _databaseService.currentAccountWxid;
     final normalizedMyWxid = myWxid?.toLowerCase();
-    final privateSessions = sessions
-        .where(
-          (s) =>
-              !s.isGroup &&
-              !_isSystemAccount(s.username) &&
-              !_isCustomExcluded(s.username),
-        )
-        .where((s) {
-          final username = s.username.toLowerCase();
-          if (username == 'filehelper') return false;
-          if (normalizedMyWxid != null &&
-              normalizedMyWxid.isNotEmpty &&
-              username == normalizedMyWxid) {
-            return false;
-          }
-          return true;
-        })
-        .toList();
+    final privateSessions =
+        _filteredPrivateSessions(sessions, normalizedMyWxid);
 
     // 获取所有好友的显示名（包括备注名）
     final displayNames = await _databaseService.getDisplayNames(
@@ -1190,24 +1072,8 @@ class AdvancedAnalyticsService {
     final sessions = await _databaseService.getSessions();
     final myWxid = _databaseService.currentAccountWxid;
     final normalizedMyWxid = myWxid?.toLowerCase();
-    final privateSessions = sessions
-        .where(
-          (s) =>
-              !s.isGroup &&
-              !_isSystemAccount(s.username) &&
-              !_isCustomExcluded(s.username),
-        )
-        .where((s) {
-          final username = s.username.toLowerCase();
-          if (username == 'filehelper') return false;
-          if (normalizedMyWxid != null &&
-              normalizedMyWxid.isNotEmpty &&
-              username == normalizedMyWxid) {
-            return false;
-          }
-          return true;
-        })
-        .toList();
+    final privateSessions =
+        _filteredPrivateSessions(sessions, normalizedMyWxid);
 
     // 获取所有好友的显示名（包括备注名）
     final displayNames = await _databaseService.getDisplayNames(
